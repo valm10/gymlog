@@ -1,4 +1,4 @@
-import React, { forwardRef, LegacyRef } from "react";
+import React, { forwardRef } from "react";
 import {
   View,
   Text,
@@ -25,8 +25,8 @@ type Props = TextInputProps & {
   onIconRigthPress?: () => void;
 };
 
-export const Input = forwardRef(
-  (props: Props, ref: LegacyRef<TextInput> | null) => {
+export const Input = forwardRef<React.ComponentRef<typeof TextInput>, Props>(
+  (props, ref) => {
     const {
       IconLeft,
       IconRigth,
@@ -73,5 +73,5 @@ export const Input = forwardRef(
         </View>
       </>
     );
-  }
+  },
 );

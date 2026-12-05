@@ -21,7 +21,7 @@ export default function BottomTimer() {
   const [stopAtText, setStopAtText] = useState("90");
   const [inputFocused, setInputFocused] = useState(false);
 
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<React.ComponentRef<typeof TextInput>>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const startedAtRef = useRef<number | null>(null);
 
@@ -36,7 +36,7 @@ export default function BottomTimer() {
       intervalRef.current = setInterval(() => {
         const e = Math.max(
           0,
-          Math.floor((Date.now() - (startedAtRef.current as number)) / 1000)
+          Math.floor((Date.now() - (startedAtRef.current as number)) / 1000),
         );
         setElapsed(e);
       }, 1000);
