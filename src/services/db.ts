@@ -1,12 +1,5 @@
 import { supabase } from "../lib/supabase";
-
-/** Local day window (00:00–23:59.999) in ISO. */
-function dayRange(dateStr: string) {
-  const d = new Date(`${dateStr}T00:00:00`);
-  const start = new Date(d.setHours(0, 0, 0, 0)).toISOString();
-  const end = new Date(d.setHours(23, 59, 59, 999)).toISOString();
-  return { start, end };
-}
+import { dayRange, toDateKey, todayKey } from "../lib/dates";
 
 export type Exercise = {
   id: string;
@@ -59,7 +52,7 @@ export async function listExercises(): Promise<Exercise[]> {
 /* Workouts */
 export async function getTodayWorkout(): Promise<Workout | null> {
   const user = await requireUser();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayKey();
   const { start, end } = dayRange(today);
   const { data, error } = await supabase
     .from("workouts")
@@ -87,7 +80,7 @@ export async function startWorkout(): Promise<Workout> {
 }
 
 export async function listWorkoutsByDate(
-  dateStr: string
+  dateStr: string,
 ): Promise<Array<Pick<Workout, "id" | "started_at" | "notes">>> {
   const user = await requireUser();
   const { start, end } = dayRange(dateStr);
@@ -113,7 +106,7 @@ export async function listWorkoutDatesInRange(fromISO: string, toISO: string) {
   if (error) throw error;
   const set = new Set<string>();
   for (const w of data as Array<{ started_at: string }>) {
-    const ds = new Date(w.started_at).toISOString().slice(0, 10);
+    const ds = toDateKey(w.started_at);
     set.add(ds);
   }
   return Array.from(set);
@@ -135,7 +128,7 @@ export async function listSets(workoutId: string): Promise<SetRow[]> {
   const { data, error } = await supabase
     .from("sets")
     .select(
-      "id, workout_id, exercise_id, set_number, reps, weight_kg, created_at, exercises(name)"
+      "id, workout_id, exercise_id, set_number, reps, weight_kg, created_at, exercises(name)",
     )
     .eq("workout_id", workoutId)
     .order("created_at", { ascending: true });
@@ -148,7 +141,7 @@ export async function addSet(
   exerciseId: string,
   setNumber: number | null,
   reps: number,
-  weightKg: number
+  weightKg: number,
 ): Promise<SetRow> {
   await requireUser();
   if (!Number.isFinite(reps) || reps <= 0) throw new Error("Invalid reps");
@@ -167,7 +160,7 @@ export async function addSet(
       },
     ])
     .select(
-      "id, workout_id, exercise_id, set_number, reps, weight_kg, created_at, exercises(name)"
+      "id, workout_id, exercise_id, set_number, reps, weight_kg, created_at, exercises(name)",
     )
     .single();
   if (error) throw error;
@@ -182,7 +175,7 @@ export async function deleteSet(setId: string): Promise<void> {
 
 /* Day aggregation */
 export async function listExercisesDoneOnDate(
-  dateStr: string
+  dateStr: string,
 ): Promise<ExerciseSummaryForDate[]> {
   const user = await requireUser();
   const { start, end } = dayRange(dateStr);
@@ -197,7 +190,7 @@ export async function listExercisesDoneOnDate(
       created_at,
       exercises(name),
       workouts!inner(started_at, user_id)
-    `
+    `,
     )
     .gte("workouts.started_at", start)
     .lte("workouts.started_at", end)

@@ -8,16 +8,11 @@ import type { RootStackParamList } from "../../routes/types";
 import BottomTimer from "../../components/BottomTimer";
 import { listWorkoutDatesInRange } from "../../services/db";
 import theme from "../../global/themes";
-
-function monthRange(year: number, month: number) {
-  const first = new Date(Date.UTC(year, month - 1, 1, 0, 0, 0));
-  const last = new Date(Date.UTC(year, month, 0, 23, 59, 59, 999));
-  return { from: first.toISOString(), to: last.toISOString() };
-}
+import { monthRange, todayKey } from "../../lib/dates";
 
 export default function Home() {
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
-  const today = new Date().toISOString().split("T")[0];
+  const today = todayKey();
 
   const [visible, setVisible] = useState<{ y: number; m: number }>(() => {
     const d = new Date();
