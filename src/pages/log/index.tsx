@@ -18,6 +18,7 @@ import {
   listSets,
   startWorkout,
 } from "../../services/db";
+import { errorMessage } from "../../lib/errors";
 
 type Exercise = { id: string; name: string; muscle_group?: string | null };
 type SetRow = {
@@ -69,7 +70,7 @@ export default function LogToday() {
       const ex = (await listExercises()) as Exercise[];
       setExercises(ex);
       if (ex[0]) setExerciseId(ex[0].id);
-    })().catch((e: any) => Alert.alert("Error", e.message || String(e)));
+    })().catch((e) => Alert.alert("Error", errorMessage(e)));
   }, []);
 
   async function onAddExercise() {
@@ -87,7 +88,7 @@ export default function LogToday() {
     setBusy(true);
     try {
       const existingForExercise = setsData.filter(
-        (s) => s.exercise_id === exerciseId
+        (s) => s.exercise_id === exerciseId,
       );
       const startNum = existingForExercise.length + 1;
 
@@ -98,7 +99,7 @@ export default function LogToday() {
           exerciseId,
           startNum + i,
           r,
-          w
+          w,
         )) as SetRow;
         created.push({
           ...sr,
@@ -109,8 +110,8 @@ export default function LogToday() {
       }
       setSetsData((prev) => [...prev, ...created]);
       setSetsCount("1");
-    } catch (e: any) {
-      Alert.alert("Error", e.message || String(e));
+    } catch (e) {
+      Alert.alert("Error", errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -236,7 +237,7 @@ export default function LogToday() {
                       style: "destructive",
                       onPress: () =>
                         setSetsData((prev) =>
-                          prev.filter((s) => s.id !== item.id)
+                          prev.filter((s) => s.id !== item.id),
                         ),
                     },
                   ])

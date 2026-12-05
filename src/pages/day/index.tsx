@@ -6,6 +6,7 @@ import {
   listExercisesDoneOnDate,
   type ExerciseSummaryForDate,
 } from "../../services/db";
+import { errorMessage } from "../../lib/errors";
 
 type R = RouteProp<RootStackParamList, "DayWorkouts">;
 
@@ -21,8 +22,8 @@ export default function DayWorkouts() {
       try {
         const data = await listExercisesDoneOnDate(date);
         setItems(data);
-      } catch (e: any) {
-        Alert.alert("Error", e.message || String(e));
+      } catch (e) {
+        Alert.alert("Error", errorMessage(e));
       } finally {
         setLoading(false);
       }

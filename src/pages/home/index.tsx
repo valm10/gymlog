@@ -9,6 +9,7 @@ import BottomTimer from "../../components/BottomTimer";
 import { listWorkoutDatesInRange } from "../../services/db";
 import theme from "../../global/themes";
 import { monthRange, todayKey } from "../../lib/dates";
+import { errorMessage } from "../../lib/errors";
 
 export default function Home() {
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -25,8 +26,8 @@ export default function Home() {
       const { from, to } = monthRange(y, m);
       const days = await listWorkoutDatesInRange(from, to);
       setWorkoutDays(days);
-    } catch (e: any) {
-      Alert.alert("Error", e.message || String(e));
+    } catch (e) {
+      Alert.alert("Error", errorMessage(e));
     }
   }
 
