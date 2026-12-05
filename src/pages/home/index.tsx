@@ -36,7 +36,7 @@ export default function Home() {
   }, [visible.y, visible.m]);
 
   const marked = useMemo(() => {
-    const m: Record<string, any> = {};
+    const m: Record<string, { selected: boolean; selectedColor: string }> = {};
     for (const d of workoutDays) {
       m[d] = { selected: true, selectedColor: theme.colors.orangeLight };
     }

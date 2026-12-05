@@ -3,13 +3,14 @@ import "react-native-get-random-values";
 import { createClient } from "@supabase/supabase-js";
 import * as SecureStore from "expo-secure-store";
 import { Platform } from "react-native";
+import type { Database } from "../types/database";
 
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim();
 const anon = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim();
 function assertEnv() {
   if (!url || !anon) {
     throw new Error(
-      "Supabase env missing. Add EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY to .env and restart Expo."
+      "Supabase env missing. Add EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY to .env and restart Expo.",
     );
   }
   if (!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url)) {
@@ -26,7 +27,7 @@ const ExpoSecureStoreAdapter = {
       if (__DEV__) {
         console.warn(
           "[SecureStore.getItemAsync] ignored:",
-          (e as Error)?.message
+          (e as Error)?.message,
         );
       }
       return null;
@@ -39,13 +40,13 @@ const ExpoSecureStoreAdapter = {
         value,
         Platform.OS === "ios"
           ? { keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK }
-          : undefined
+          : undefined,
       );
     } catch (e) {
       if (__DEV__)
         console.warn(
           "[SecureStore.setItemAsync] ignored:",
-          (e as Error)?.message
+          (e as Error)?.message,
         );
     }
   },
@@ -56,15 +57,15 @@ const ExpoSecureStoreAdapter = {
       if (__DEV__)
         console.warn(
           "[SecureStore.deleteItemAsync] ignored:",
-          (e as Error)?.message
+          (e as Error)?.message,
         );
     }
   },
 };
 
-export const supabase = createClient(url!, anon!, {
+export const supabase = createClient<Database>(url!, anon!, {
   auth: {
-    storage: ExpoSecureStoreAdapter as any,
+    storage: ExpoSecureStoreAdapter,
     autoRefreshToken: true,
     persistSession: true,
     detectSessionInUrl: false,
@@ -74,7 +75,7 @@ export const supabase = createClient(url!, anon!, {
     fetch: (input, init) => {
       const controller = new AbortController();
       const id = setTimeout(() => controller.abort(), 10000);
-      return fetch(input as any, {
+      return fetch(input, {
         ...(init || {}),
         signal: controller.signal,
       }).finally(() => clearTimeout(id));

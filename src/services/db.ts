@@ -63,7 +63,7 @@ export async function getTodayWorkout(): Promise<Workout | null> {
     .order("started_at", { ascending: true })
     .limit(1)
     .maybeSingle();
-  if (error && (error as any).code !== "PGRST116") throw error;
+  if (error) throw error;
   return (data as Workout) ?? null;
 }
 
@@ -200,11 +200,11 @@ export async function listExercisesDoneOnDate(
   if (error) throw error;
 
   const map = new Map<string, ExerciseSummaryForDate>();
-  for (const row of data as Array<any>) {
-    const id = row.exercise_id as string;
-    const name = (row.exercises?.name as string) ?? "Exercise";
-    const reps = (row.reps as number | null) ?? null;
-    const weight = (row.weight_kg as number | null) ?? null;
+  for (const row of data) {
+    const id = row.exercise_id;
+    const name = row.exercises?.name ?? "Exercise";
+    const reps = row.reps ?? null;
+    const weight = row.weight_kg ?? null;
 
     const prev = map.get(id);
     if (!prev) {

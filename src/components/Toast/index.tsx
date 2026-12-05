@@ -19,7 +19,7 @@ type ToastItem = {
 type ToastContextValue = {
   show: (
     text: string,
-    opts?: { actionText?: string; onAction?: () => void; durationMs?: number }
+    opts?: { actionText?: string; onAction?: () => void; durationMs?: number },
   ) => string;
   dismiss: (id: string) => void;
 };
@@ -28,7 +28,7 @@ const ToastCtx = createContext<ToastContextValue | null>(null);
 
 export function ToastProvider({ children }: React.PropsWithChildren) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
-  const timers = useRef(new Map<string, any>());
+  const timers = useRef(new Map<string, ReturnType<typeof setTimeout>>());
 
   const dismiss = useCallback((id: string) => {
     setToasts((t) => t.filter((x) => x.id !== id));
@@ -52,12 +52,12 @@ export function ToastProvider({ children }: React.PropsWithChildren) {
       timers.current.set(id, tm);
       return id;
     },
-    [dismiss]
+    [dismiss],
   );
 
   const value = useMemo<ToastContextValue>(
     () => ({ show, dismiss }),
-    [show, dismiss]
+    [show, dismiss],
   );
 
   return (
