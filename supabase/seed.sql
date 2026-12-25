@@ -6,7 +6,7 @@ insert into public.exercises (name, muscle_group) values
   ('Bicep Curls', 'Arms'),
   ('Hammer Curls', 'Arms'),
   ('Tricep Pushdown', 'Arms'),
-  ('Back Extension', 'Back'),
+  ('Back Extension', 'Back'),s
   ('Pulldown', 'Back'),
   ('Shoulder Press', 'Shoulders'),
   ('Side Laterals', 'Shoulders'),
