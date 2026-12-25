@@ -28,7 +28,7 @@ export default function Home() {
       const days = await listWorkoutDatesInRange(from, to);
       setWorkoutDays(days);
     } catch (e) {
-      Alert.alert("Error", errorMessage(e));
+      showAlert("Error", errorMessage(e));
     }
   }
 

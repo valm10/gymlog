@@ -22,7 +22,7 @@ export default function Login() {
     try {
       setLoading(true);
       if (!email || !password) {
-        Alert.alert("Missing info", "Please enter email and password.");
+        showAlert("Missing info", "Please enter email and password.");
         return;
       }
       const { error } = await supabase.auth.signInWithPassword({
@@ -30,11 +30,11 @@ export default function Login() {
         password,
       });
       if (error) {
-        Alert.alert("Login failed", error.message);
+        showAlert("Login failed", error.message);
         return;
       }
     } catch {
-      Alert.alert("Error", "Unexpected error, try again.");
+      showAlert("Error", "Unexpected error, try again.");
     } finally {
       setLoading(false);
     }

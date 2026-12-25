@@ -24,7 +24,7 @@ export default function DayWorkouts() {
         const data = await listExercisesDoneOnDate(date);
         setItems(data);
       } catch (e) {
-        Alert.alert("Error", errorMessage(e));
+        showAlert("Error", errorMessage(e));
       } finally {
         setLoading(false);
       }
