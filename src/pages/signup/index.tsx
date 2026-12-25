@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { showAlert, confirmAction } from "../../lib/alert";
 import {
   View,
   Text,
@@ -28,24 +29,24 @@ export default function SignUp() {
 
   async function handleSignUp() {
     if (!email || !password || !confirmPassword) {
-      Alert.alert("Missing info", "Please fill all fields.");
+      showAlert("Missing info", "Please fill all fields.");
       return;
     }
     if (password !== confirmPassword) {
-      Alert.alert("Error", "Passwords do not match.");
+      showAlert("Error", "Passwords do not match.");
       return;
     }
     try {
       setLoading(true);
       const { error } = await supabase.auth.signUp({ email, password });
       if (error) {
-        Alert.alert("Sign up failed", error.message);
+        showAlert("Sign up failed", error.message);
         return;
       }
-      Alert.alert("Success", "Account created! Please log in.");
+      showAlert("Success", "Account created! Please log in.");
       navigation.goBack();
     } catch {
-      Alert.alert("Error", "Unexpected error, try again.");
+      showAlert("Error", "Unexpected error, try again.");
     } finally {
       setLoading(false);
     }

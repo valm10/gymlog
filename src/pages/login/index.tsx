@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Text, View, Image, Alert, TouchableOpacity } from "react-native";
 import { MaterialIcons, AntDesign } from "@expo/vector-icons";
 import Logo from "../../assets/logo.png";
+import { showAlert, confirmAction } from "../../lib/alert";
 import { style } from "./style";
 import { Input } from "../../components/Input";
 import { Button } from "../../components/Button";

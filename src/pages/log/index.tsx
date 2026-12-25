@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { showAlert, confirmAction } from "../../lib/alert";
 import {
   View,
   Text,
-  Alert,
   TextInput,
   SectionList,
   Modal,
@@ -54,20 +54,20 @@ export default function LogToday() {
       const ex = await listExercises();
       setExercises(ex);
       if (ex[0]) setExerciseId(ex[0].id);
-    })().catch((e) => Alert.alert("Error", errorMessage(e)));
+    })().catch((e) => showAlert("Error", errorMessage(e)));
   }, []);
 
   async function onAddExercise() {
-    if (!workoutId) return Alert.alert("Error", "Start a workout first.");
-    if (!exerciseId) return Alert.alert("Error", "Select an exercise.");
+    if (!workoutId) return showAlert("Error", "Start a workout first.");
+    if (!exerciseId) return showAlert("Error", "Select an exercise.");
 
     const r = Number(reps);
     const w = Number(weight);
     const c = Math.max(1, Number(setsCount));
     if (!Number.isFinite(r) || r <= 0)
-      return Alert.alert("Error", "Reps must be > 0.");
+      return showAlert("Error", "Reps must be > 0.");
     if (!Number.isFinite(w) || w < 0)
-      return Alert.alert("Error", "Weight must be ≥ 0.");
+      return showAlert("Error", "Weight must be ≥ 0.");
 
     setBusy(true);
     try {
@@ -89,7 +89,7 @@ export default function LogToday() {
       setSetsData((prev) => [...prev, ...created]);
       setSetsCount("1");
     } catch (e) {
-      Alert.alert("Error", errorMessage(e));
+      showAlert("Error", errorMessage(e));
     } finally {
       setBusy(false);
     }
@@ -208,23 +208,20 @@ export default function LogToday() {
             renderItem={({ item }) => (
               <Pressable
                 onLongPress={() =>
-                  Alert.alert("Delete set?", "This action cannot be undone.", [
-                    { text: "Cancel", style: "cancel" },
-                    {
-                      text: "Delete",
-                      style: "destructive",
-                      onPress: async () => {
-                        try {
-                          await deleteSet(item.id);
-                          setSetsData((prev) =>
-                            prev.filter((s) => s.id !== item.id),
-                          );
-                        } catch (e) {
-                          Alert.alert("Error", errorMessage(e));
-                        }
-                      },
+                  confirmAction(
+                    "Delete set?",
+                    "This action cannot be undone.",
+                    async () => {
+                      try {
+                        await deleteSet(item.id);
+                        setSetsData((prev) =>
+                          prev.filter((s) => s.id !== item.id),
+                        );
+                      } catch (e) {
+                        showAlert("Error", errorMessage(e));
+                      }
                     },
-                  ])
+                  )
                 }
                 android_ripple={{ color: "#eee" }}
                 style={styles.setRow}
