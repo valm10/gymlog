@@ -4,22 +4,23 @@ import { Platform } from "react-native";
 
 const CHANNEL_ID = "default";
 
-Notifications.setNotificationHandler({
-  handleNotification:
-    async (): Promise<Notifications.NotificationBehavior> => ({
-      shouldShowAlert: true,
-      shouldPlaySound: false,
-      shouldSetBadge: false,
-      shouldShowBanner: true,
-      shouldShowList: true,
-    }),
-});
-
 export async function ensureNotificationSetup(): Promise<boolean> {
+  if (Platform.OS === "web") return false;
   let perm = await Notifications.getPermissionsAsync();
   if (perm.status !== "granted") {
     perm = await Notifications.requestPermissionsAsync();
   }
+
+  Notifications.setNotificationHandler({
+    handleNotification:
+      async (): Promise<Notifications.NotificationBehavior> => ({
+        shouldShowAlert: true,
+        shouldPlaySound: false,
+        shouldSetBadge: false,
+        shouldShowBanner: true,
+        shouldShowList: true,
+      }),
+  });
 
   if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
@@ -38,6 +39,7 @@ export async function ensureNotificationSetup(): Promise<boolean> {
 }
 
 export async function scheduleRestIn(seconds: number) {
+  if (Platform.OS === "web") return null;
   const s = Math.floor(seconds);
   if (!Number.isFinite(s) || s < 1) return null;
 
