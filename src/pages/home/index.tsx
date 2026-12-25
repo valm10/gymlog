@@ -6,7 +6,7 @@ import { useNavigation } from "@react-navigation/native";
 import type { StackNavigationProp } from "@react-navigation/stack";
 import type { RootStackParamList } from "../../routes/types";
 import BottomTimer from "../../components/BottomTimer";
-import { listWorkoutDatesInRange } from "../../services/db";
+import { listWorkoutDatesInRange } from "../../services/workouts";
 import theme from "../../global/themes";
 import { monthRange, todayKey } from "../../lib/dates";
 import { errorMessage } from "../../lib/errors";

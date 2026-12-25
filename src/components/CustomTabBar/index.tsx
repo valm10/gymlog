@@ -16,7 +16,7 @@ import {
 } from "@expo/vector-icons";
 import { styles } from "./style";
 import theme from "../../global/themes";
-import { startWorkout } from "../../services/db";
+import { startWorkout } from "../../services/workouts";
 
 export default function CustomTabBar({ state, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();

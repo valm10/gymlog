@@ -5,7 +5,7 @@ import type { RootStackParamList } from "../../routes/types";
 import {
   listExercisesDoneOnDate,
   type ExerciseSummaryForDate,
-} from "../../services/db";
+} from "../../services/sets";
 import { errorMessage } from "../../lib/errors";
 
 type R = RouteProp<RootStackParamList, "DayWorkouts">;

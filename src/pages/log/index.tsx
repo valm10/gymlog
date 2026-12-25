@@ -11,26 +11,10 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "./style";
-import {
-  addSet,
-  getTodayWorkout,
-  listExercises,
-  listSets,
-  startWorkout,
-} from "../../services/db";
+import { listExercises, type Exercise } from "../../services/exercises";
+import { getTodayWorkout, startWorkout } from "../../services/workouts";
+import { addSet, deleteSet, listSets, type SetRow } from "../../services/sets";
 import { errorMessage } from "../../lib/errors";
-
-type Exercise = { id: string; name: string; muscle_group?: string | null };
-type SetRow = {
-  id: string;
-  workout_id: string;
-  exercise_id: string;
-  set_number: number | null;
-  reps: number | null;
-  weight_kg: number | null;
-  created_at?: string | null;
-  exercises?: { name: string } | null;
-};
 
 type Section = { title: string; exerciseId: string; data: SetRow[] };
 
@@ -64,10 +48,10 @@ export default function LogToday() {
         setWorkoutId(nw.id);
       } else {
         setWorkoutId(w.id);
-        const s = (await listSets(w.id)) as SetRow[];
+        const s = await listSets(w.id);
         setSetsData(s);
       }
-      const ex = (await listExercises()) as Exercise[];
+      const ex = await listExercises();
       setExercises(ex);
       if (ex[0]) setExerciseId(ex[0].id);
     })().catch((e) => Alert.alert("Error", errorMessage(e)));
@@ -94,13 +78,7 @@ export default function LogToday() {
 
       const created: SetRow[] = [];
       for (let i = 0; i < c; i += 1) {
-        const sr = (await addSet(
-          workoutId,
-          exerciseId,
-          startNum + i,
-          r,
-          w,
-        )) as SetRow;
+        const sr = await addSet(workoutId, exerciseId, startNum + i, r, w);
         created.push({
           ...sr,
           exercises: {
@@ -235,10 +213,16 @@ export default function LogToday() {
                     {
                       text: "Delete",
                       style: "destructive",
-                      onPress: () =>
-                        setSetsData((prev) =>
-                          prev.filter((s) => s.id !== item.id),
-                        ),
+                      onPress: async () => {
+                        try {
+                          await deleteSet(item.id);
+                          setSetsData((prev) =>
+                            prev.filter((s) => s.id !== item.id),
+                          );
+                        } catch (e) {
+                          Alert.alert("Error", errorMessage(e));
+                        }
+                      },
                     },
                   ])
                 }
