@@ -4,7 +4,6 @@ import {
   TouchableOpacity,
   View,
   Text,
-  Platform,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";

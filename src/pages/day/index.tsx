@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { showAlert, confirmAction } from "../../lib/alert";
-import { View, Text, FlatList, ActivityIndicator, Alert } from "react-native";
+import { showAlert } from "../../lib/alert";
+import { View, Text, FlatList, ActivityIndicator } from "react-native";
 import { RouteProp, useRoute } from "@react-navigation/native";
 import type { RootStackParamList } from "../../routes/types";
 import {

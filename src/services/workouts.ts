@@ -36,7 +36,7 @@ export async function startWorkout(): Promise<Workout> {
 
 export async function listWorkoutsByDate(
   dateStr: string,
-): Promise<Array<Pick<Workout, "id" | "started_at" | "notes">>> {
+): Promise<Pick<Workout, "id" | "started_at" | "notes">[]> {
   const user = await requireUser();
   const { start, end } = dayRange(dateStr);
   const { data, error } = await supabase

@@ -75,3 +75,4 @@ export const Input = forwardRef<React.ComponentRef<typeof TextInput>, Props>(
     );
   },
 );
+Input.displayName = "Input";

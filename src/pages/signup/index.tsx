@@ -1,9 +1,8 @@
 import React, { useState } from "react";
-import { showAlert, confirmAction } from "../../lib/alert";
+import { showAlert } from "../../lib/alert";
 import {
   View,
   Text,
-  Alert,
   Image,
   KeyboardAvoidingView,
   Platform,

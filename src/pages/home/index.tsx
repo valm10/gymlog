@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { showAlert, confirmAction } from "../../lib/alert";
-import { View, StyleSheet, Alert } from "react-native";
+import { showAlert } from "../../lib/alert";
+import { View, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Calendar, DateData } from "react-native-calendars";
 import { useNavigation } from "@react-navigation/native";
@@ -22,18 +22,17 @@ export default function Home() {
   });
   const [workoutDays, setWorkoutDays] = useState<string[]>([]);
 
-  async function loadMonth(y: number, m: number) {
-    try {
-      const { from, to } = monthRange(y, m);
-      const days = await listWorkoutDatesInRange(from, to);
-      setWorkoutDays(days);
-    } catch (e) {
-      showAlert("Error", errorMessage(e));
-    }
-  }
-
   useEffect(() => {
-    loadMonth(visible.y, visible.m);
+    let cancelled = false;
+    const { from, to } = monthRange(visible.y, visible.m);
+    listWorkoutDatesInRange(from, to)
+      .then((days) => {
+        if (!cancelled) setWorkoutDays(days);
+      })
+      .catch((e) => showAlert("Error", errorMessage(e)));
+    return () => {
+      cancelled = true;
+    };
   }, [visible.y, visible.m]);
 
   const marked = useMemo(() => {
