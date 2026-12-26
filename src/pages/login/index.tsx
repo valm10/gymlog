@@ -10,6 +10,8 @@ import { useNavigation } from "@react-navigation/native";
 import type { StackNavigationProp } from "@react-navigation/stack";
 import type { RootStackParamList } from "../../routes/types";
 import { supabase } from "../../lib/supabase";
+import theme from "../../global/themes";
+import { DEMO_EMAIL, DEMO_PASSWORD } from "../../lib/demo";
 
 export default function Login() {
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -17,26 +19,28 @@ export default function Login() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [demoLoading, setDemoLoading] = useState(false);
 
-  async function getLogin() {
+  async function signIn(e: string, p: string) {
+    if (!e || !p) {
+      showAlert("Missing info", "Please enter email and password.");
+      return;
+    }
+    const { error } = await supabase.auth.signInWithPassword({
+      email: e,
+      password: p,
+    });
+    if (error) showAlert("Login failed", error.message);
+  }
+
+  async function run(setBusy: (b: boolean) => void, e: string, p: string) {
+    setBusy(true);
     try {
-      setLoading(true);
-      if (!email || !password) {
-        showAlert("Missing info", "Please enter email and password.");
-        return;
-      }
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
-      });
-      if (error) {
-        showAlert("Login failed", error.message);
-        return;
-      }
+      await signIn(e, p);
     } catch {
       showAlert("Error", "Unexpected error, try again.");
     } finally {
-      setLoading(false);
+      setBusy(false);
     }
   }
 
@@ -69,7 +73,25 @@ export default function Login() {
       </View>
 
       <View style={style.boxBottom}>
-        <Button text="Log in" loading={loading} onPress={getLogin} />
+        <Button
+          text="Log in"
+          loading={loading}
+          disabled={demoLoading}
+          onPress={() => run(setLoading, email, password)}
+        />
+        <Button
+          text="Demo login (for recruiters)"
+          loading={demoLoading}
+          disabled={loading}
+          onPress={() => run(setDemoLoading, DEMO_EMAIL, DEMO_PASSWORD)}
+          style={{
+            marginTop: 12,
+            backgroundColor: "transparent",
+            borderWidth: 1.5,
+            borderColor: theme.colors.primary,
+          }}
+          textStyle={{ color: theme.colors.primary }}
+        />
       </View>
 
       <View style={{ flexDirection: "row", marginBottom: 16 }}>
