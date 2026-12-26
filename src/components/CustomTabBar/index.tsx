@@ -1,10 +1,5 @@
 import React, { useState } from "react";
-import {
-  ActivityIndicator,
-  TouchableOpacity,
-  View,
-  Text,
-} from "react-native";
+import { ActivityIndicator, TouchableOpacity, View, Text } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { BottomTabBarProps } from "@react-navigation/bottom-tabs";
 import {

@@ -30,10 +30,6 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "plugins": [
-      "expo-secure-store",
-      "expo-notifications",
-      "expo-status-bar"
-    ]
+    "plugins": ["expo-secure-store", "expo-notifications", "expo-status-bar"]
   }
 }

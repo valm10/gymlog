@@ -9,7 +9,7 @@ module.exports = defineConfig([
   {
     ignores: ["dist/*", "android/*", "ios/*", "src/types/database.ts"],
   },
-{
+  {
     rules: { "import/namespace": "off" },
   },
 ]);
