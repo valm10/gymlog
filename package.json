@@ -9,7 +9,8 @@
     "web": "expo start --web",
     "lint": "expo lint",
     "format": "prettier --write .",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "TZ=Europe/Dublin jest"
   },
   "dependencies": {
     "@expo/metro-runtime": "~58.0.19",
@@ -21,7 +22,6 @@
     "@react-navigation/stack": "^7.12.2",
     "@supabase/supabase-js": "^2.120.0",
     "dayjs": "^1.11.18",
-    "eslint-config-expo": "~58.0.4",
     "expo": "^58.1.1",
     "expo-constants": "~58.0.16",
     "expo-notifications": "~58.1.11",
@@ -40,6 +40,10 @@
     "react-native-web": "^0.21.4"
   },
   "devDependencies": {
+    "jest": "~30.5.2",
+    "jest-expo": "~58.0.18",
+    "eslint-config-expo": "~58.0.4",
+    "@types/jest": "30.0.0",
     "@babel/core": "^7.29.7",
     "@types/react": "~19.3.0",
     "eslint": "^9.39.5",
@@ -47,5 +51,6 @@
     "prettier": "^3.10.3",
     "typescript": "~6.0.3"
   },
+  "jest": { "preset": "jest-expo" },
   "private": true
 }
