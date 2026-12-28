@@ -2,8 +2,6 @@ import React, { useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 import { createStackNavigator } from "@react-navigation/stack";
 import type { RootStackParamList } from "./types";
-import { supabase } from "../lib/supabase";
-import type { Session } from "@supabase/supabase-js";
 
 import Login from "../pages/login";
 import SignUp from "../pages/signup";
@@ -11,29 +9,12 @@ import BottomRoutes from "./bottom.routes";
 import LogToday from "../pages/log";
 import DayWorkouts from "../pages/day";
 import Help from "../pages/help";
+import { useSession } from "../hooks/useSession";
 
 const Stack = createStackNavigator<RootStackParamList>();
 
 export default function Routes() {
-  const [session, setSession] = useState<Session | null | undefined>(undefined);
-
-  useEffect(() => {
-    let mounted = true;
-
-    supabase.auth.getSession().then(({ data }) => {
-      if (mounted) setSession(data.session);
-    });
-
-    const { data: listener } = supabase.auth.onAuthStateChange((_e, s) => {
-      if (mounted) setSession(s);
-    });
-
-    return () => {
-      mounted = false;
-      listener?.subscription?.unsubscribe();
-    };
-  }, []);
-
+  const session = useSession();
   if (session === undefined) {
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
