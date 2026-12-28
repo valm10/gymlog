@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Text, View, Image, TouchableOpacity } from "react-native";
+import { Text, View, Image, TouchableOpacity, Linking } from "react-native";
 import { MaterialIcons, AntDesign } from "@expo/vector-icons";
 import Logo from "../../assets/logo.png";
 import { showAlert } from "../../lib/alert";
@@ -11,7 +11,7 @@ import type { StackNavigationProp } from "@react-navigation/stack";
 import type { RootStackParamList } from "../../routes/types";
 import { supabase } from "../../lib/supabase";
 import theme from "../../global/themes";
-import { DEMO_EMAIL, DEMO_PASSWORD } from "../../lib/demo";
+import { DEMO_EMAIL, DEMO_PASSWORD, REPO_URL } from "../../lib/demo";
 
 export default function Login() {
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
@@ -92,6 +92,17 @@ export default function Login() {
           }}
           textStyle={{ color: theme.colors.primary }}
         />
+        <TouchableOpacity
+          onPress={() =>
+            Linking.openURL(REPO_URL).catch(() =>
+              showAlert("Error", "Could not open the link."),
+            )
+          }
+          accessibilityRole="link"
+          style={{ marginTop: 12, alignItems: "center" }}
+        >
+          <Text style={style.textBottomCreate}>View the code on GitHub</Text>
+        </TouchableOpacity>
       </View>
 
       <View style={{ flexDirection: "row", marginBottom: 16 }}>
