@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { showAlert, confirmAction } from "../../lib/alert";
+import { groupSetsByExercise } from "../../lib/groupSets";
 import {
   View,
   Text,
@@ -15,8 +16,6 @@ import { listExercises, type Exercise } from "../../services/exercises";
 import { getTodayWorkout, startWorkout } from "../../services/workouts";
 import { addSet, deleteSet, listSets, type SetRow } from "../../services/sets";
 import { errorMessage } from "../../lib/errors";
-
-type Section = { title: string; exerciseId: string; data: SetRow[] };
 
 export default function LogToday() {
   const [workoutId, setWorkoutId] = useState<string | null>(null);
@@ -95,25 +94,10 @@ export default function LogToday() {
     }
   }
 
-  const sections: Section[] = useMemo(() => {
-    const order: string[] = [];
-    const map: Record<string, SetRow[]> = {};
-    for (const s of setsData) {
-      const k = s.exercise_id;
-      if (!map[k]) {
-        map[k] = [];
-        order.push(k);
-      }
-      map[k].push(s);
-    }
-    return order.map((exerciseId) => ({
-      title: exerciseById[exerciseId] || "Exercise",
-      exerciseId,
-      data: map[exerciseId]
-        .slice()
-        .sort((a, b) => (a.set_number ?? 0) - (b.set_number ?? 0)),
-    }));
-  }, [setsData, exerciseById]);
+  const sections = useMemo(
+    () => groupSetsByExercise(setsData, exerciseById),
+    [setsData, exerciseById],
+  );
 
   return (
     <SafeAreaView style={styles.safe} edges={["top", "left", "right"]}>

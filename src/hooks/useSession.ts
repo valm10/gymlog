@@ -22,6 +22,5 @@ export function useSession() {
       listener?.subscription?.unsubscribe();
     };
   }, []);
-
   return session;
 }
