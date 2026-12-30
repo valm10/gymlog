@@ -18,6 +18,9 @@ expo-env.d.ts
 *.key
 *.mobileprovision
 
+#test
+/test-results
+/playwright-report
 
 # Metro
 .metro-health-check*

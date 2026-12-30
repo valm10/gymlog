@@ -10,7 +10,8 @@
     "lint": "expo lint",
     "format": "prettier --write .",
     "typecheck": "tsc --noEmit",
-    "test": "TZ=Europe/Dublin jest"
+    "test": "TZ=Europe/Dublin jest",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "@expo/metro-runtime": "~58.0.19",
@@ -42,6 +43,7 @@
   },
   "devDependencies": {
     "@babel/core": "^7.29.7",
+    "@playwright/test": "^1.66.1",
     "@types/jest": "30.0.0",
     "@types/react": "~19.3.0",
     "eslint": "^9.39.5",
@@ -50,10 +52,12 @@
     "jest": "~30.5.2",
     "jest-expo": "~58.0.18",
     "prettier": "^3.10.3",
+    "serve": "^14.2.8",
     "typescript": "~6.0.3"
   },
   "jest": {
-    "preset": "jest-expo"
+    "preset": "jest-expo",
+    "testPathIgnorePatterns": ["/node_modules/", "/e2e/"]
   },
   "private": true
 }
