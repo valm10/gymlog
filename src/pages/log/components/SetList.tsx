@@ -1,0 +1,68 @@
+import React from "react";
+import { Pressable, SectionList, Text, View } from "react-native";
+import { styles } from "../style";
+import { confirmAction } from "../../../lib/alert";
+import type { Section } from "../../../lib/groupSets";
+
+type Props = {
+  sections: Section[];
+  onDelete: (id: string) => void;
+};
+
+export function SetList({ sections, onDelete }: Props) {
+  return (
+    <View style={styles.card}>
+      <Text style={styles.title}>Today’s workout</Text>
+
+      {/* Tip banner */}
+      <View
+        style={{
+          borderRadius: 10,
+          paddingVertical: 8,
+          paddingHorizontal: 12,
+          backgroundColor: "#FFF4EC",
+          borderWidth: 1,
+          borderColor: "rgba(255,106,0,0.25)",
+          marginBottom: 8,
+        }}
+      >
+        <Text style={{ color: "#9A3E00" }}>
+          Press and hold a set to delete it.
+        </Text>
+      </View>
+
+      <SectionList
+        sections={sections}
+        keyExtractor={(item) => item.id}
+        ItemSeparatorComponent={() => <View style={styles.sep} />}
+        SectionSeparatorComponent={() => <View style={{ height: 12 }} />}
+        renderSectionHeader={({ section }) => (
+          <Text style={styles.sectionTitle}>{section.title}</Text>
+        )}
+        renderItem={({ item }) => (
+          <Pressable
+            onLongPress={() =>
+              confirmAction(
+                "Delete set?",
+                "This action cannot be undone.",
+                () => onDelete(item.id),
+              )
+            }
+            android_ripple={{ color: "#eee" }}
+            style={styles.setRow}
+          >
+            <Text style={styles.setMeta}>
+              Set {item.set_number ?? "—"} • {item.reps} reps @ {item.weight_kg}{" "}
+              kg
+            </Text>
+          </Pressable>
+        )}
+        ListEmptyComponent={
+          <Text style={styles.empty}>
+            No sets yet. Add your first exercise.
+          </Text>
+        }
+      />
+    </View>
+  );
+}
