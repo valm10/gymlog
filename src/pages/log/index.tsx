@@ -13,6 +13,7 @@ import { styles } from "./style";
 import { showAlert, confirmAction } from "../../lib/alert";
 import { errorMessage } from "../../lib/errors";
 import { useWorkout } from "../../hooks/useWorkout";
+import { ExercisePicker } from "./components/ExercisePicker";
 
 export default function LogToday() {
   const { exercises, sections, error, addSets, removeSet } = useWorkout();
@@ -177,39 +178,12 @@ export default function LogToday() {
           />
         </View>
       </View>
-
-      <Modal visible={pickerOpen} transparent animationType="fade">
-        <Pressable
-          onPress={() => setPickerOpen(false)}
-          style={styles.modalBackdrop}
-        >
-          <View style={styles.modalCard}>
-            <SectionList
-              sections={[{ title: "Exercises", data: exercises }]}
-              keyExtractor={(i) => i.id}
-              renderItem={({ item }) => (
-                <Pressable
-                  onPress={() => {
-                    setPickedId(item.id);
-                    setPickerOpen(false);
-                  }}
-                  style={styles.modalItem}
-                >
-                  <Text style={styles.modalItemText}>{item.name}</Text>
-                </Pressable>
-              )}
-              renderSectionHeader={({ section }) => (
-                <Text style={[styles.sectionTitle, { padding: 12 }]}>
-                  {section.title}
-                </Text>
-              )}
-              ListEmptyComponent={
-                <Text style={styles.modalEmpty}>No exercises</Text>
-              }
-            />
-          </View>
-        </Pressable>
-      </Modal>
+      <ExercisePicker
+        visible={pickerOpen}
+        exercises={exercises}
+        onPick={setPickedId}
+        onClose={() => setPickerOpen(false)}
+      />
     </SafeAreaView>
   );
 }
