@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "gymlog",
+    "name": "GymLog",
     "slug": "gymlog",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -14,7 +14,7 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anonymous.gymlog",
+      "bundleIdentifier": "com.valm10.gymlog",
       "infoPlist": {
         "NSUserNotificationUsageDescription": "We send a notification when your rest is over."
       }
@@ -25,9 +25,10 @@
         "backgroundColor": "#ffffff"
       },
       "edgeToEdgeEnabled": true,
-      "package": "com.anonymous.gymlog"
+      "package": "com.valm10.gymlog"
     },
     "web": {
+      "name": "GymLog",
       "favicon": "./assets/favicon.png"
     },
     "plugins": ["expo-secure-store", "expo-notifications", "expo-status-bar"]
