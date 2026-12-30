@@ -1,6 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
-import { showAlert, confirmAction } from "../../lib/alert";
-import { groupSetsByExercise } from "../../lib/groupSets";
+import React, { useEffect, useState } from "react";
 import {
   View,
   Text,
@@ -12,57 +10,35 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { styles } from "./style";
-import { listExercises, type Exercise } from "../../services/exercises";
-import { getTodayWorkout, startWorkout } from "../../services/workouts";
-import { addSet, deleteSet, listSets, type SetRow } from "../../services/sets";
+import { showAlert, confirmAction } from "../../lib/alert";
 import { errorMessage } from "../../lib/errors";
+import { useWorkout } from "../../hooks/useWorkout";
 
 export default function LogToday() {
-  const [workoutId, setWorkoutId] = useState<string | null>(null);
-  const [exercises, setExercises] = useState<Exercise[]>([]);
-  const [setsData, setSetsData] = useState<SetRow[]>([]);
+  const { exercises, sections, error, addSets, removeSet } = useWorkout();
   const [pickerOpen, setPickerOpen] = useState(false);
 
   // form
-  const [exerciseId, setExerciseId] = useState<string>("");
-  const [reps, setReps] = useState<string>("10");
-  const [setsCount, setSetsCount] = useState<string>("1");
-  const [weight, setWeight] = useState<string>("40");
+  const [pickedId, setPickedId] = useState("");
+  const [reps, setReps] = useState("10");
+  const [setsCount, setSetsCount] = useState("1");
+  const [weight, setWeight] = useState("40");
   const [busy, setBusy] = useState(false);
 
-  const exerciseById = useMemo(() => {
-    const m: Record<string, string> = {};
-    for (const e of exercises) m[e.id] = e.name;
-    return m;
-  }, [exercises]);
-
+  // Until the user picks one, use the first exercise
+  const exerciseId = pickedId || exercises[0]?.id || "";
   const selectedExerciseName =
     exercises.find((e) => e.id === exerciseId)?.name || "Choose exercise";
 
   useEffect(() => {
-    (async () => {
-      const w = await getTodayWorkout();
-      if (!w) {
-        const nw = await startWorkout();
-        setWorkoutId(nw.id);
-      } else {
-        setWorkoutId(w.id);
-        const s = await listSets(w.id);
-        setSetsData(s);
-      }
-      const ex = await listExercises();
-      setExercises(ex);
-      if (ex[0]) setExerciseId(ex[0].id);
-    })().catch((e) => showAlert("Error", errorMessage(e)));
-  }, []);
+    if (error) showAlert("Error", errorMessage(error));
+  }, [error]);
 
   async function onAddExercise() {
-    if (!workoutId) return showAlert("Error", "Start a workout first.");
     if (!exerciseId) return showAlert("Error", "Select an exercise.");
-
     const r = Number(reps);
     const w = Number(weight);
-    const c = Math.max(1, Number(setsCount));
+    const c = Math.min(20, Math.max(1, Math.floor(Number(setsCount)) || 1));
     if (!Number.isFinite(r) || r <= 0)
       return showAlert("Error", "Reps must be > 0.");
     if (!Number.isFinite(w) || w < 0)
@@ -70,22 +46,7 @@ export default function LogToday() {
 
     setBusy(true);
     try {
-      const existingForExercise = setsData.filter(
-        (s) => s.exercise_id === exerciseId,
-      );
-      const startNum = existingForExercise.length + 1;
-
-      const created: SetRow[] = [];
-      for (let i = 0; i < c; i += 1) {
-        const sr = await addSet(workoutId, exerciseId, startNum + i, r, w);
-        created.push({
-          ...sr,
-          exercises: {
-            name: exerciseById[sr.exercise_id] || selectedExerciseName,
-          },
-        });
-      }
-      setSetsData((prev) => [...prev, ...created]);
+      await addSets(exerciseId, r, w, c);
       setSetsCount("1");
     } catch (e) {
       showAlert("Error", errorMessage(e));
@@ -93,11 +54,6 @@ export default function LogToday() {
       setBusy(false);
     }
   }
-
-  const sections = useMemo(
-    () => groupSetsByExercise(setsData, exerciseById),
-    [setsData, exerciseById],
-  );
 
   return (
     <SafeAreaView style={styles.safe} edges={["top", "left", "right"]}>
@@ -197,10 +153,7 @@ export default function LogToday() {
                     "This action cannot be undone.",
                     async () => {
                       try {
-                        await deleteSet(item.id);
-                        setSetsData((prev) =>
-                          prev.filter((s) => s.id !== item.id),
-                        );
+                        await removeSet(item.id);
                       } catch (e) {
                         showAlert("Error", errorMessage(e));
                       }
@@ -237,7 +190,7 @@ export default function LogToday() {
               renderItem={({ item }) => (
                 <Pressable
                   onPress={() => {
-                    setExerciseId(item.id);
+                    setPickedId(item.id);
                     setPickerOpen(false);
                   }}
                   style={styles.modalItem}
