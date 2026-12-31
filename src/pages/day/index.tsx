@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import theme from "../../global/themes";
-import { showAlert } from "../../lib/alert";
-import { View, Text, FlatList } from "react-native";
-import { RouteProp, useRoute } from "@react-navigation/native";
+import { confirmAction, showAlert } from "../../lib/alert";
+import { View, Text, FlatList, Pressable } from "react-native";
+import { RouteProp, useNavigation, useRoute } from "@react-navigation/native";
 import type { RootStackParamList } from "../../routes/types";
 import {
   listExercisesDoneOnDate,
@@ -10,13 +10,29 @@ import {
 } from "../../services/sets";
 import { errorMessage } from "../../lib/errors";
 import { EmptyState, LoadingView } from "../../components/States";
+import { deleteWorkoutsOnDate } from "../../services/workouts";
 
 type R = RouteProp<RootStackParamList, "DayWorkouts">;
 
 export default function DayWorkouts() {
   const { params } = useRoute<R>();
   const { date } = params;
+  const navigation = useNavigation();
 
+  function onDeleteDay() {
+    confirmAction(
+      "Delete this workout?",
+      "All sets logged on this day will be removed. This can't be undone.",
+      async () => {
+        try {
+          await deleteWorkoutsOnDate(date);
+          navigation.goBack();
+        } catch (e) {
+          showAlert("Error", errorMessage(e));
+        }
+      },
+    );
+  }
   const [loading, setLoading] = useState(true);
   const [items, setItems] = useState<ExerciseSummaryForDate[]>([]);
 
@@ -66,6 +82,26 @@ export default function DayWorkouts() {
                 ? ` • last: ${item.lastReps ?? "—"} reps @ ${item.lastWeight ?? "—"} kg`
                 : ""}
             </Text>
+            {items.length > 0 && (
+              <Pressable
+                onPress={onDeleteDay}
+                accessibilityRole="button"
+                style={{
+                  marginTop: 16,
+                  paddingVertical: 14,
+                  borderRadius: 12,
+                  borderWidth: 1.5,
+                  borderColor: theme.colors.primary,
+                  alignItems: "center",
+                }}
+              >
+                <Text
+                  style={{ color: theme.colors.primary, fontWeight: "700" }}
+                >
+                  Delete this workout
+                </Text>
+              </Pressable>
+            )}
           </View>
         )}
         ListEmptyComponent={

@@ -66,3 +66,15 @@ export async function listWorkoutDatesInRange(fromISO: string, toISO: string) {
   }
   return Array.from(set);
 }
+
+export async function deleteWorkoutsOnDate(dateKey: string): Promise<void> {
+  const user = await requireUser();
+  const { start, end } = dayRange(dateKey);
+  const { error } = await supabase
+    .from("workouts")
+    .delete()
+    .gte("started_at", start)
+    .lte("started_at", end)
+    .eq("user_id", user.id);
+  if (error) throw error;
+}

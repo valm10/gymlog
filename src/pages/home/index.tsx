@@ -3,7 +3,7 @@ import { showAlert } from "../../lib/alert";
 import { View, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Calendar, DateData } from "react-native-calendars";
-import { useNavigation } from "@react-navigation/native";
+import { useIsFocused, useNavigation } from "@react-navigation/native";
 import type { StackNavigationProp } from "@react-navigation/stack";
 import type { RootStackParamList } from "../../routes/types";
 import BottomTimer from "../../components/BottomTimer";
@@ -14,6 +14,7 @@ import { errorMessage } from "../../lib/errors";
 
 export default function Home() {
   const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
+  const isFocused = useIsFocused();
   const today = todayKey();
 
   const [visible, setVisible] = useState<{ y: number; m: number }>(() => {
@@ -33,7 +34,7 @@ export default function Home() {
     return () => {
       cancelled = true;
     };
-  }, [visible.y, visible.m]);
+  }, [visible.y, visible.m, isFocused]);
 
   const marked = useMemo(() => {
     const m: Record<string, { selected: boolean; selectedColor: string }> = {};
