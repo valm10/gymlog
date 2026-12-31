@@ -1,6 +1,7 @@
 export type RootStackParamList = {
   Login: undefined;
   SignUp: undefined;
+  ForgotPassword: undefined;
   BottomRoutes: undefined;
   LogToday: undefined;
   DayWorkouts: { date: string };

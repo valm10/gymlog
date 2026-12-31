@@ -71,6 +71,17 @@ export default function Login() {
           onIconRigthPress={() => setShowPassword(!showPassword)}
           iconRightLabel={showPassword ? "Show password" : "Hide password"}
         />
+        <Text
+          style={{
+            color: theme.colors.primary,
+            textAlign: "right",
+            fontWeight: "600",
+          }}
+          accessibilityRole="link"
+          onPress={() => navigation.navigate("ForgotPassword")}
+        >
+          Forgot password?
+        </Text>
       </View>
 
       <View style={style.boxBottom}>

@@ -63,12 +63,18 @@ const ExpoSecureStoreAdapter = {
   },
 };
 
+// Read before createClient runs, because it clears the URL hash.
+export const openedFromResetLink =
+  Platform.OS === "web" &&
+  typeof window !== "undefined" &&
+  window.location.hash.includes("type=recovery");
+
 export const supabase = createClient<Database>(url!, anon!, {
   auth: {
     storage: Platform.OS === "web" ? undefined : ExpoSecureStoreAdapter,
     autoRefreshToken: true,
     persistSession: true,
-    detectSessionInUrl: false,
+    detectSessionInUrl: Platform.OS === "web",
   },
   global: {
     headers: { "X-Client-Info": "gymlog-rn" },

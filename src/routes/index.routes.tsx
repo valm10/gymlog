@@ -10,11 +10,15 @@ import LogToday from "../pages/log";
 import DayWorkouts from "../pages/day";
 import Help from "../pages/help";
 import { useSession } from "../hooks/useSession";
+import { usePasswordRecovery } from "../hooks/usePasswordRecovery";
+import ForgotPassword from "../pages/forgotPassword";
+import NewPassword from "../pages/newPassword";
 
 const Stack = createStackNavigator<RootStackParamList>();
 
 export default function Routes() {
   const session = useSession();
+  const { recovering, finish } = usePasswordRecovery();
   if (session === undefined) {
     return (
       <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
@@ -22,6 +26,8 @@ export default function Routes() {
       </View>
     );
   }
+
+  if (session && recovering) return <NewPassword onDone={finish} />;
 
   return (
     <Stack.Navigator screenOptions={{ headerShown: false }}>
@@ -61,6 +67,7 @@ export default function Routes() {
         <>
           <Stack.Screen name="Login" component={Login} />
           <Stack.Screen name="SignUp" component={SignUp} />
+          <Stack.Screen name="ForgotPassword" component={ForgotPassword} />
         </>
       )}
     </Stack.Navigator>
