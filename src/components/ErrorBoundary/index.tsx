@@ -47,7 +47,9 @@ export class ErrorBoundary extends React.Component<Props, State> {
             borderRadius: 12,
           }}
         >
-          <Text style={{ color: "#fff", fontWeight: "700" }}>Try again</Text>
+          <Text style={{ color: theme.colors.onPrimary, fontWeight: "700" }}>
+            Try again
+          </Text>
         </Pressable>
       </View>
     );

@@ -1,4 +1,5 @@
 import React from "react";
+import theme from "../../../global/themes";
 import { Pressable, SectionList, Text, View } from "react-native";
 import { styles } from "../style";
 import { confirmAction } from "../../../lib/alert";
@@ -21,13 +22,13 @@ export function SetList({ sections, onDelete }: Props) {
           borderRadius: 10,
           paddingVertical: 8,
           paddingHorizontal: 12,
-          backgroundColor: "#FFF4EC",
+          backgroundColor: theme.colors.tipBackground,
           borderWidth: 1,
           borderColor: "rgba(255,106,0,0.25)",
           marginBottom: 8,
         }}
       >
-        <Text style={{ color: "#9A3E00" }}>
+        <Text style={{ color: theme.colors.tipText }}>
           Press and hold a set to delete it.
         </Text>
       </View>

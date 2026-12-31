@@ -62,12 +62,12 @@ export default function Home() {
             }
             enableSwipeMonths
             theme={{
-              calendarBackground: "#fff",
+              calendarBackground: theme.colors.surface,
               textSectionTitleColor: "rgba(0,0,0,0.5)",
-              dayTextColor: "#111",
-              monthTextColor: "#111",
+              dayTextColor: theme.colors.text,
+              monthTextColor: theme.colors.text,
               todayTextColor: theme.colors.primary,
-              arrowColor: "#111",
+              arrowColor: theme.colors.text,
             }}
             style={{ borderRadius: 16 }}
           />
@@ -80,17 +80,17 @@ export default function Home() {
 }
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: "#fff" },
+  safe: { flex: 1, backgroundColor: theme.colors.surface },
   container: {
     flex: 1,
     paddingHorizontal: 16,
     paddingTop: 12,
     paddingBottom: 100,
-    backgroundColor: "#fff",
+    backgroundColor: theme.colors.surface,
   },
   calendarCard: {
     borderRadius: 16,
-    backgroundColor: "#fff",
+    backgroundColor: theme.colors.surface,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.06,

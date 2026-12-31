@@ -4,7 +4,7 @@ import theme from "../../global/themes";
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#fff",
+    backgroundColor: theme.colors.surface,
     alignItems: "center",
     justifyContent: "center",
     padding: 24,
@@ -16,7 +16,7 @@ export const styles = StyleSheet.create({
     alignSelf: "center",
     fontSize: 18,
     fontWeight: "700",
-    color: "#111",
+    color: theme.colors.text,
   },
   card: {
     width: "86%",
@@ -34,10 +34,10 @@ export const styles = StyleSheet.create({
     elevation: 3,
   },
   signOut: {
-    backgroundColor: "#111",
+    backgroundColor: theme.colors.text,
   },
   cardText: {
-    color: "#fff",
+    color: theme.colors.onPrimary,
     fontWeight: "700",
     fontSize: 16,
   },

@@ -31,11 +31,8 @@ describe("groupSetsByExercise", () => {
   });
 
   it("uses 'Exercise' when the name is unknown", () => {
-    // Arrange: one set for an exercise with no name
     const sets = [makeSet("x", "mystery", 1)];
-    // Act
     const result = groupSetsByExercise(sets, {});
-    // Assert
     expect(result[0].title).toBe("Exercise");
   });
 });

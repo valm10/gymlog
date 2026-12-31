@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import theme from "../../global/themes";
 import {
   View,
   Text,
@@ -141,7 +142,9 @@ export default function BottomTimer() {
       </Text>
 
       <View style={styles.inputWrap}>
-        <Text style={{ color: "#fff" }}>Rest duration (sec)</Text>
+        <Text style={{ color: theme.colors.onPrimary }}>
+          Rest duration (sec)
+        </Text>
         <TextInput
           ref={inputRef}
           value={stopAtText}
@@ -182,14 +185,16 @@ export default function BottomTimer() {
           accessibilityRole="button"
           accessibilityLabel={running ? "Pause timer" : "Start timer"}
         >
-          <Text style={{ color: "#fff" }}>{running ? "Pause" : "Start"}</Text>
+          <Text style={{ color: theme.colors.onPrimary }}>
+            {running ? "Pause" : "Start"}
+          </Text>
         </Pressable>
         <Pressable
           onPress={resetTimer}
           accessibilityRole="button"
           accessibilityLabel="Reset timer"
         >
-          <Text style={{ color: "#fff" }}>Reset</Text>
+          <Text style={{ color: theme.colors.onPrimary }}>Reset</Text>
         </Pressable>
       </View>
     </View>

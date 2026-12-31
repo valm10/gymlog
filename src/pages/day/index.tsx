@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import theme from "../../global/themes";
 import { showAlert } from "../../lib/alert";
 import { View, Text, FlatList } from "react-native";
 import { RouteProp, useRoute } from "@react-navigation/native";
@@ -35,7 +36,9 @@ export default function DayWorkouts() {
   if (loading) return <LoadingView />;
 
   return (
-    <View style={{ flex: 1, padding: 16, backgroundColor: "#fff" }}>
+    <View
+      style={{ flex: 1, padding: 16, backgroundColor: theme.colors.surface }}
+    >
       <Text style={{ fontSize: 18, fontWeight: "700", marginBottom: 8 }}>
         Exercises on {date}
       </Text>
@@ -48,13 +51,13 @@ export default function DayWorkouts() {
           <View
             style={{
               borderWidth: 1,
-              borderColor: "rgba(0,0,0,0.08)",
+              borderColor: theme.colors.border,
               borderRadius: 12,
               padding: 12,
-              backgroundColor: "#fafafa",
+              backgroundColor: theme.colors.surfaceAlt,
             }}
           >
-            <Text style={{ fontWeight: "700", color: "#111" }}>
+            <Text style={{ fontWeight: "700", color: theme.colors.text }}>
               {item.name}
             </Text>
             <Text style={{ marginTop: 4, color: "rgba(0,0,0,0.7)" }}>

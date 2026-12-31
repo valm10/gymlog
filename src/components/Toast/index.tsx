@@ -6,6 +6,7 @@ import React, {
   useRef,
   useState,
 } from "react";
+import theme from "../../global/themes";
 import { View, Text, Pressable, StyleSheet } from "react-native";
 
 type ToastItem = {
@@ -118,6 +119,6 @@ const styles = StyleSheet.create({
     gap: 16,
     marginTop: 8,
   },
-  text: { color: "#fff", fontWeight: "600" },
+  text: { color: theme.colors.onPrimary, fontWeight: "600" },
   action: { color: "#FFD28A", fontWeight: "700" },
 });

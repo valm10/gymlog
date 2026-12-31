@@ -7,6 +7,7 @@ import {
   View,
 } from "react-native";
 import { styles } from "../style";
+import theme from "../../../global/themes";
 
 type Props = {
   exerciseName: string;
@@ -85,7 +86,7 @@ export function AddSetForm({
         disabled={busy}
       >
         {busy ? (
-          <ActivityIndicator color="#fff" />
+          <ActivityIndicator color={theme.colors.onPrimary} />
         ) : (
           <Text style={styles.ctaText}>Add Exercise</Text>
         )}

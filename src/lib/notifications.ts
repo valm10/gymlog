@@ -1,5 +1,5 @@
-// PATH: src/lib/notifications.ts
 import * as Notifications from "expo-notifications";
+import theme from "../global/themes";
 import { Platform } from "react-native";
 
 const CHANNEL_ID = "default";
@@ -27,7 +27,7 @@ export async function ensureNotificationSetup(): Promise<boolean> {
       name: "Default",
       importance: Notifications.AndroidImportance.DEFAULT,
       vibrationPattern: [0, 250, 250, 250],
-      lightColor: "#FF6A00",
+      lightColor: theme.colors.primary,
     });
   }
 

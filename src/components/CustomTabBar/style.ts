@@ -3,7 +3,7 @@ import theme from "../../global/themes";
 
 export const styles = StyleSheet.create({
   wrap: {
-    backgroundColor: "#fff",
+    backgroundColor: theme.colors.surface,
   },
   tabArea: {
     flexDirection: "row",
@@ -11,7 +11,7 @@ export const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-around",
     borderTopWidth: 0.5,
-    borderColor: "rgba(0,0,0,0.08)",
+    borderColor: theme.colors.border,
   },
   tabItem: {
     flex: 1,

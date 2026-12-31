@@ -4,6 +4,7 @@ import { useNavigation } from "@react-navigation/native";
 import { Feather } from "@expo/vector-icons";
 import { supabase } from "../../lib/supabase";
 import { styles } from "./style";
+import theme from "../../global/themes";
 
 export default function Settings() {
   const navigation = useNavigation();
@@ -17,7 +18,7 @@ export default function Settings() {
         accessibilityRole="button"
         onPress={() => navigation.navigate("Help" as never)}
       >
-        <Feather name="info" size={22} color="#fff" />
+        <Feather name="info" size={22} color={theme.colors.onPrimary} />
         <Text style={styles.cardText}>Help & Tips</Text>
       </Pressable>
 
@@ -26,7 +27,7 @@ export default function Settings() {
         accessibilityRole="button"
         onPress={() => supabase.auth.signOut()}
       >
-        <Feather name="log-out" size={22} color="#fff" />
+        <Feather name="log-out" size={22} color={theme.colors.onPrimary} />
         <Text style={styles.cardText}>Sign out</Text>
       </Pressable>
     </View>

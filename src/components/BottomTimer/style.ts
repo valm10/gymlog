@@ -15,7 +15,7 @@ export const styles = StyleSheet.create({
     shadowRadius: 12,
     elevation: 8,
   },
-  time: { fontSize: 18, fontWeight: "700", color: "#fff" },
+  time: { fontSize: 18, fontWeight: "700", color: theme.colors.onPrimary },
   row: { flexDirection: "row", gap: 16, marginTop: 8, alignItems: "center" },
   inputWrap: {
     marginTop: 10,
@@ -29,7 +29,7 @@ export const styles = StyleSheet.create({
     borderRadius: 10,
     paddingHorizontal: 12,
     backgroundColor: "rgba(255,255,255,0.12)",
-    color: "#fff",
+    color: theme.colors.onPrimary,
   },
   pillRow: { flexDirection: "row", gap: 8, marginTop: 8 },
   pill: {
@@ -38,6 +38,6 @@ export const styles = StyleSheet.create({
     borderRadius: 999,
     backgroundColor: "rgba(255,255,255,0.15)",
   },
-  pillText: { color: "#fff" },
-  btnText: { color: "#fff" },
+  pillText: { color: theme.colors.onPrimary },
+  btnText: { color: theme.colors.onPrimary },
 });

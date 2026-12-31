@@ -76,14 +76,14 @@ export default function CustomTabBar({ state, navigation }: BottomTabBarProps) {
         accessibilityLabel="Start workout"
       >
         {creating ? (
-          <ActivityIndicator color="#fff" />
+          <ActivityIndicator color={theme.colors.onPrimary} />
         ) : (
           <>
-            <Ionicons name="add" size={28} color="#fff" />
+            <Ionicons name="add" size={28} color={theme.colors.onPrimary} />
             <MaterialIcons
               name="edit-note"
               size={24}
-              color="#fff"
+              color={theme.colors.onPrimary}
               style={{ marginLeft: 4, marginTop: 2 }}
             />
           </>

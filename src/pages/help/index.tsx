@@ -5,7 +5,7 @@ import theme from "../../global/themes";
 export default function Help() {
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: "#fff" }}
+      style={{ flex: 1, backgroundColor: theme.colors.surface }}
       contentContainerStyle={styles.content}
     >
       <Text style={styles.h1}>Help & Tips</Text>
@@ -76,20 +76,25 @@ const styles = StyleSheet.create({
   h1: {
     fontSize: 20,
     fontWeight: "800",
-    color: "#111",
+    color: theme.colors.text,
     textAlign: "center",
     marginBottom: 6,
   },
-  h2: { fontSize: 16, fontWeight: "700", color: "#111", marginBottom: 6 },
+  h2: {
+    fontSize: 16,
+    fontWeight: "700",
+    color: theme.colors.text,
+    marginBottom: 6,
+  },
   p: { color: "rgba(0,0,0,0.8)" },
   li: { color: "rgba(0,0,0,0.8)", marginBottom: 4 },
-  bold: { fontWeight: "700", color: "#111" },
+  bold: { fontWeight: "700", color: theme.colors.text },
   block: {
     borderRadius: 12,
-    backgroundColor: "#fff",
+    backgroundColor: theme.colors.surface,
     padding: 12,
     borderWidth: 1,
-    borderColor: "rgba(0,0,0,0.08)",
+    borderColor: theme.colors.border,
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.04,

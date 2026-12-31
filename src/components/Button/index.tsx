@@ -43,9 +43,14 @@ export function Button({
       accessibilityRole="button"
     >
       {loading ? (
-        <ActivityIndicator color="#fff" />
+        <ActivityIndicator color={theme.colors.onPrimary} />
       ) : (
-        <Text style={[{ color: "#fff", fontWeight: "700" }, textStyle]}>
+        <Text
+          style={[
+            { color: theme.colors.onPrimary, fontWeight: "700" },
+            textStyle,
+          ]}
+        >
           {text}
         </Text>
       )}

@@ -17,6 +17,7 @@ import { Input } from "../../components/Input";
 import { Button } from "../../components/Button";
 import { supabase } from "../../lib/supabase";
 import { validateEmail, validatePassword } from "../../lib/validation";
+import theme from "../../global/themes";
 
 export default function SignUp() {
   const navigation = useNavigation();
@@ -78,7 +79,7 @@ export default function SignUp() {
             backgroundColor: "rgba(0,0,0,0.05)",
           }}
         >
-          <Feather name="chevron-left" size={22} color="#111" />
+          <Feather name="chevron-left" size={22} color={theme.colors.text} />
         </TouchableOpacity>
 
         <View style={style.boxTop}>
