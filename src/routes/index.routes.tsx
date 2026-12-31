@@ -9,6 +9,7 @@ import BottomRoutes from "./bottom.routes";
 import LogToday from "../pages/log";
 import DayWorkouts from "../pages/day";
 import Help from "../pages/help";
+import Progress from "../pages/progress";
 import { useSession } from "../hooks/useSession";
 import { usePasswordRecovery } from "../hooks/usePasswordRecovery";
 import ForgotPassword from "../pages/forgotPassword";
@@ -61,6 +62,11 @@ export default function Routes() {
               headerShown: true,
               title: "Help & Tips",
             }}
+          />
+          <Stack.Screen
+            name="Progress"
+            component={Progress}
+            options={{ headerShown: true, title: "My progress" }}
           />
         </>
       ) : (

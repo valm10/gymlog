@@ -2,6 +2,7 @@ import { supabase } from "../lib/supabase";
 import type { Tables } from "../types/database";
 import { dayRange } from "../lib/dates";
 import { requireUser } from "./auth";
+import type { HistoryRow } from "../lib/progress";
 
 export type SetRow = Tables<"sets"> & { exercises: { name: string } | null };
 
@@ -113,4 +114,21 @@ export async function listExercisesDoneOnDate(
   }
 
   return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/** Every set of one exercise with the date of its workout. */
+export async function listExerciseHistory(
+  exerciseId: string,
+): Promise<HistoryRow[]> {
+  await requireUser();
+  const { data, error } = await supabase
+    .from("sets")
+    .select("reps, weight_kg, workouts!inner(started_at)")
+    .eq("exercise_id", exerciseId);
+  if (error) throw error;
+  return data.map((r) => ({
+    reps: r.reps,
+    weight_kg: r.weight_kg,
+    started_at: r.workouts.started_at,
+  }));
 }

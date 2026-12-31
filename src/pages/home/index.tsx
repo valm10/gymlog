@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { showAlert } from "../../lib/alert";
-import { View, StyleSheet } from "react-native";
+import { View, StyleSheet, Pressable, Text } from "react-native";
+import { MaterialIcons } from "@expo/vector-icons";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { Calendar, DateData } from "react-native-calendars";
 import { useIsFocused, useNavigation } from "@react-navigation/native";
@@ -73,6 +74,20 @@ export default function Home() {
             style={{ borderRadius: 16 }}
           />
         </View>
+
+        <Pressable
+          style={styles.progressButton}
+          onPress={() => navigation.navigate("Progress")}
+          accessibilityRole="button"
+          accessibilityHint="Shows your best set over time for each exercise"
+        >
+          <MaterialIcons
+            name="trending-up"
+            size={22}
+            color={theme.colors.primary}
+          />
+          <Text style={styles.progressText}>My progress</Text>
+        </Pressable>
       </View>
 
       <BottomTimer />
@@ -97,5 +112,21 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.06,
     shadowRadius: 10,
     elevation: 2,
+  },
+  progressButton: {
+    marginTop: theme.spacing.md,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "center",
+    gap: theme.spacing.sm,
+    paddingVertical: 14,
+    borderRadius: theme.radius.md,
+    borderWidth: 1.5,
+    borderColor: theme.colors.primary,
+  },
+  progressText: {
+    color: theme.colors.primary,
+    fontWeight: "700",
+    fontSize: 16,
   },
 });

@@ -6,6 +6,7 @@ export type RootStackParamList = {
   LogToday: undefined;
   DayWorkouts: { date: string };
   Help: undefined;
+  Progress: undefined;
 };
 
 export type RootTabParamList = {
