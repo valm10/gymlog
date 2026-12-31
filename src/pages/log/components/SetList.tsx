@@ -3,6 +3,7 @@ import { Pressable, SectionList, Text, View } from "react-native";
 import { styles } from "../style";
 import { confirmAction } from "../../../lib/alert";
 import type { Section } from "../../../lib/groupSets";
+import { EmptyState } from "../../../components/States";
 
 type Props = {
   sections: Section[];
@@ -58,9 +59,10 @@ export function SetList({ sections, onDelete }: Props) {
           </Pressable>
         )}
         ListEmptyComponent={
-          <Text style={styles.empty}>
-            No sets yet. Add your first exercise.
-          </Text>
+          <EmptyState
+            title="No sets yet"
+            hint="Pick an exercise above and press Add Exercise."
+          />
         }
       />
     </View>

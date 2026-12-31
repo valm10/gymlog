@@ -8,6 +8,7 @@ import {
   type ExerciseSummaryForDate,
 } from "../../services/sets";
 import { errorMessage } from "../../lib/errors";
+import { EmptyState, LoadingView } from "../../components/States";
 
 type R = RouteProp<RootStackParamList, "DayWorkouts">;
 
@@ -31,13 +32,7 @@ export default function DayWorkouts() {
     })();
   }, [date]);
 
-  if (loading) {
-    return (
-      <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-        <ActivityIndicator />
-      </View>
-    );
-  }
+  if (loading) return <LoadingView />;
 
   return (
     <View style={{ flex: 1, padding: 16, backgroundColor: "#fff" }}>
@@ -71,9 +66,10 @@ export default function DayWorkouts() {
           </View>
         )}
         ListEmptyComponent={
-          <Text style={{ color: "rgba(0,0,0,0.6)" }}>
-            No exercises logged on this day.
-          </Text>
+          <EmptyState
+            title="Rest day"
+            hint="No exercises were logged on this day."
+          />
         }
         contentContainerStyle={{ paddingBottom: 24 }}
       />

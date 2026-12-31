@@ -10,6 +10,7 @@ export function useWorkout() {
   const [exercises, setExercises] = useState<Exercise[]>([]);
   const [sets, setSets] = useState<SetRow[]>([]);
   const [error, setError] = useState<unknown>(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let cancelled = false;
@@ -23,9 +24,13 @@ export function useWorkout() {
       setWorkoutId(workout.id);
       setSets(todaySets);
       setExercises(allExercises);
-    })().catch((e) => {
-      if (!cancelled) setError(e);
-    });
+    })()
+      .catch((e) => {
+        if (!cancelled) setError(e);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
     return () => {
       cancelled = true;
     };
@@ -65,5 +70,5 @@ export function useWorkout() {
     setSets((prev) => prev.filter((s) => s.id !== id));
   }
 
-  return { exercises, sections, error, addSets, removeSet };
+  return { loading, exercises, sections, error, addSets, removeSet };
 }

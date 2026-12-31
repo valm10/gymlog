@@ -9,9 +9,11 @@ import { useWorkout } from "../../hooks/useWorkout";
 import { ExercisePicker } from "./components/ExercisePicker";
 import { AddSetForm } from "./components/AddSetForm";
 import { LIMITS, validateSetInput } from "../../lib/validation";
+import { LoadingView } from "../../components/States";
 
 export default function LogToday() {
-  const { exercises, sections, error, addSets, removeSet } = useWorkout();
+  const { loading, exercises, sections, error, addSets, removeSet } =
+    useWorkout();
   const [pickerOpen, setPickerOpen] = useState(false);
 
   // form
@@ -59,7 +61,7 @@ export default function LogToday() {
       showAlert("Error", errorMessage(e));
     }
   }
-
+  if (loading) return <LoadingView />;
   return (
     <SafeAreaView style={styles.safe} edges={["top", "left", "right"]}>
       <View style={styles.container}>
