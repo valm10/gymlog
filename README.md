@@ -8,6 +8,8 @@
 A workout tracker for iOS, Android and the web. Log sets as you train, see your training days on a calendar, and time your rest between sets.
 
 **[Try the live app →](https://gymlogvercel.vercel.app)**
+**[Download the Android APK →](https://expo.dev/accounts/vitoralm10/projects/gymlog/builds/1fc99594-d187-402d-a362-13cd88c6218e)** (open on an Android phone, or scan the QR code there)
+
 Press **Demo login (for recruiters)** on the login screen to explore it with sample data. No sign-up needed.
 
 <p align="center">
@@ -21,8 +23,9 @@ Press **Demo login (for recruiters)** on the login screen to explore it with sam
 - **Training calendar:** days you trained are marked; tap a day to see what you did.
 - **Workout log:** pick an exercise and log reps and weight; sets are grouped by exercise.
 - **Rest timer:** 60, 90 and 120 second presets, with a notification when rest is over (on phones).
-- **Safe editing:** long-press a set to delete it, with a confirmation first.
-- **Accounts:** email sign-up and login, with each user's data kept private.
+- **Progress per exercise:** your personal best and your best set on each day, shown as bars.
+- **Safe editing:** long-press a set to delete it, or delete a whole day's workout, always with a confirmation first.
+- **Accounts:** email sign-up, login and password reset by email, with each user's data kept private.
 - **Runs everywhere:** one codebase for iOS, Android and the web.
 
 ## Tech stack
@@ -90,10 +93,12 @@ The date helpers are tested against the Irish summer-time edge case that once pu
 
 ## Roadmap
 
-- [ ] Progress per exercise (best set over time)
-- [ ] Delete a whole workout
-- [ ] Password reset
-- [ ] Android APK build with EAS
+- [x] Progress per exercise (best set over time)
+- [x] Delete a whole workout
+- [x] Password reset
+- [x] Android APK build with EAS
+- [ ] Rest timer that stays in view while you scroll
+- [ ] Muscle map with a level for each muscle
 
 ## Contact
 

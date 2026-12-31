@@ -48,7 +48,7 @@ export default function Help() {
           set in the list, then confirm delete.
         </Text>
         <Text style={styles.li}>
-          • Want the same as last time? Use “Duplicate last set”.
+          • Want to see how you are improving? Tap “My progress” on the home screen.
         </Text>
       </View>
 
