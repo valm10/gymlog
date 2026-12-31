@@ -52,6 +52,7 @@ export function SetList({ sections, onDelete }: Props) {
             }
             android_ripple={{ color: "#eee" }}
             style={styles.setRow}
+            accessibilityHint="Long press to delete this set"
           >
             <Text style={styles.setMeta}>
               Set {item.set_number ?? "—"} • {item.reps} reps @ {item.weight_kg}{" "}

@@ -2,7 +2,7 @@
 const theme = {
   colors: {
     // Brand
-    primary: "#FF6A00",
+    primary: "#C2410C", // deep orange: white text on it passes WCAG AA (5.2:1)
     orangeLight: "#FF944D",
     orangeDark: "#CC5500",
     onPrimary: "#FFFFFF", // text/icons on top of the primary colour

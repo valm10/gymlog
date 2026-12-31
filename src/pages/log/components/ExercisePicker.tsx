@@ -13,7 +13,12 @@ type Props = {
 export function ExercisePicker({ visible, exercises, onPick, onClose }: Props) {
   return (
     <Modal visible={visible} transparent animationType="fade">
-      <Pressable onPress={onClose} style={styles.modalBackdrop}>
+      <Pressable
+        onPress={onClose}
+        style={styles.modalBackdrop}
+        accessibilityRole="button"
+        accessibilityLabel="Close exercise list"
+      >
         <View style={styles.modalCard}>
           <SectionList
             sections={[{ title: "Exercises", data: exercises }]}
@@ -25,6 +30,7 @@ export function ExercisePicker({ visible, exercises, onPick, onClose }: Props) {
                   onClose();
                 }}
                 style={styles.modalItem}
+                accessibilityRole="button"
               >
                 <Text style={styles.modalItemText}>{item.name}</Text>
               </Pressable>

@@ -69,6 +69,7 @@ export default function Login() {
           iconRigthName={showPassword ? "eye-invisible" : "eye"}
           secureTextEntry={showPassword}
           onIconRigthPress={() => setShowPassword(!showPassword)}
+          iconRightLabel={showPassword ? "Show password" : "Hide password"}
         />
       </View>
 
@@ -107,7 +108,11 @@ export default function Login() {
 
       <View style={{ flexDirection: "row", marginBottom: 16 }}>
         <Text style={style.textBottom}>Don’t have an account? </Text>
-        <TouchableOpacity onPress={() => navigation.navigate("SignUp")}>
+        <TouchableOpacity
+          onPress={() => navigation.navigate("SignUp")}
+          accessibilityRole="link"
+          hitSlop={12}
+        >
           <Text style={style.textBottomCreate}>Sign up here</Text>
         </TouchableOpacity>
       </View>

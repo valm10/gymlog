@@ -41,6 +41,8 @@ export function AddSetForm({
       <Text style={styles.label}>Exercise</Text>
       <Pressable
         onPress={onOpenPicker}
+        accessibilityRole="button"
+        accessibilityLabel={`Exercise: ${exerciseName}. Tap to change`}
         style={styles.picker}
         android_ripple={{ color: "#eee" }}
       >
@@ -52,6 +54,7 @@ export function AddSetForm({
           <Text style={styles.label}>Reps</Text>
           <TextInput
             value={reps}
+            accessibilityLabel="Reps"
             onChangeText={setReps}
             keyboardType="number-pad"
             style={styles.input}
@@ -62,6 +65,7 @@ export function AddSetForm({
           <Text style={styles.label}>Sets</Text>
           <TextInput
             value={setsCount}
+            accessibilityLabel="Number of sets"
             onChangeText={setSetsCount}
             keyboardType="number-pad"
             style={styles.input}
@@ -72,6 +76,7 @@ export function AddSetForm({
           <Text style={styles.label}>Weight (kg)</Text>
           <TextInput
             value={weight}
+            accessibilityLabel="Weight in kilograms"
             onChangeText={setWeight}
             keyboardType="decimal-pad"
             style={styles.input}
@@ -82,6 +87,9 @@ export function AddSetForm({
 
       <Pressable
         onPress={onSubmit}
+        accessibilityRole="button"
+        accessibilityLabel="Add exercise"
+        accessibilityState={{ busy, disabled: busy }}
         style={[styles.cta, busy && { opacity: 0.6 }]}
         disabled={busy}
       >

@@ -23,6 +23,7 @@ type Props = TextInputProps & {
   title?: string;
   onIconLeftPress?: () => void;
   onIconRigthPress?: () => void;
+  iconRightLabel?: string;
 };
 
 export const Input = forwardRef<React.ComponentRef<typeof TextInput>, Props>(
@@ -35,6 +36,7 @@ export const Input = forwardRef<React.ComponentRef<typeof TextInput>, Props>(
       title,
       onIconLeftPress,
       onIconRigthPress,
+      iconRightLabel,
       ...rest
     } = props;
 
@@ -48,7 +50,14 @@ export const Input = forwardRef<React.ComponentRef<typeof TextInput>, Props>(
         {title && <Text style={styles.titleInput}>{title}</Text>}
         <View style={[styles.boxInput, { paddingLeft }]}>
           {IconLeft && iconLeftName && (
-            <TouchableOpacity onPress={onIconLeftPress} style={styles.Button}>
+            <TouchableOpacity
+              onPress={onIconLeftPress}
+              style={styles.Button}
+              disabled={!onIconLeftPress}
+              accessibilityElementsHidden={!onIconLeftPress}
+              importantForAccessibility={onIconLeftPress ? "auto" : "no"}
+              hitSlop={12}
+            >
               <IconLeft
                 // @ts-ignore RN icon types
                 name={iconLeftName}
@@ -58,9 +67,23 @@ export const Input = forwardRef<React.ComponentRef<typeof TextInput>, Props>(
               />
             </TouchableOpacity>
           )}
-          <TextInput ref={ref} style={[styles.input, { width }]} {...rest} />
+          <TextInput
+            ref={ref}
+            style={[styles.input, { width }]}
+            accessibilityLabel={title}
+            {...rest}
+          />
           {IconRigth && iconRigthName && (
-            <TouchableOpacity onPress={onIconRigthPress} style={styles.Button}>
+            <TouchableOpacity
+              onPress={onIconRigthPress}
+              style={styles.Button}
+              disabled={!onIconRigthPress}
+              accessibilityRole={onIconRigthPress ? "button" : undefined}
+              accessibilityLabel={iconRightLabel}
+              accessibilityElementsHidden={!onIconRigthPress}
+              importantForAccessibility={onIconRigthPress ? "auto" : "no"}
+              hitSlop={12}
+            >
               <IconRigth
                 // @ts-ignore RN icon types
                 name={iconRigthName}
