@@ -8,6 +8,7 @@ import { errorMessage } from "../../lib/errors";
 import { useWorkout } from "../../hooks/useWorkout";
 import { ExercisePicker } from "./components/ExercisePicker";
 import { AddSetForm } from "./components/AddSetForm";
+import { LIMITS, validateSetInput } from "../../lib/validation";
 
 export default function LogToday() {
   const { exercises, sections, error, addSets, removeSet } = useWorkout();
@@ -33,11 +34,12 @@ export default function LogToday() {
     if (!exerciseId) return showAlert("Error", "Select an exercise.");
     const r = Number(reps);
     const w = Number(weight);
-    const c = Math.min(20, Math.max(1, Math.floor(Number(setsCount)) || 1));
-    if (!Number.isFinite(r) || r <= 0)
-      return showAlert("Error", "Reps must be > 0.");
-    if (!Number.isFinite(w) || w < 0)
-      return showAlert("Error", "Weight must be ≥ 0.");
+    const c = Math.min(
+      LIMITS.maxSetsAtOnce,
+      Math.max(1, Math.floor(Number(setsCount)) || 1),
+    );
+    const problem = validateSetInput(r, w);
+    if (problem) return showAlert("Check your set", problem);
 
     setBusy(true);
     try {

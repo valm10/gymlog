@@ -19,7 +19,7 @@ create table public.workouts (
   id         uuid primary key default gen_random_uuid(),
   user_id    uuid not null default auth.uid() references auth.users(id) on delete cascade,
   started_at timestamptz not null default now(),
-  notes      text
+  notes      text check (char_length(notes) <= 500)
 );
 
 alter table public.workouts enable row level security;
@@ -37,8 +37,8 @@ create table public.sets (
   workout_id  uuid not null references public.workouts(id) on delete cascade,
   exercise_id uuid not null references public.exercises(id),
   set_number  int,
-  reps        int not null check (reps > 0),
-  weight_kg   numeric not null check (weight_kg >= 0),
+  reps        int not null check (reps > 0 and reps <= 1000),
+  weight_kg   numeric not null check (weight_kg >= 0 and weight_kg <= 1000),
   created_at  timestamptz not null default now()
 );
 

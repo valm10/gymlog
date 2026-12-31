@@ -16,6 +16,7 @@ import { style } from "../login/style";
 import { Input } from "../../components/Input";
 import { Button } from "../../components/Button";
 import { supabase } from "../../lib/supabase";
+import { validateEmail, validatePassword } from "../../lib/validation";
 
 export default function SignUp() {
   const navigation = useNavigation();
@@ -33,6 +34,11 @@ export default function SignUp() {
     }
     if (password !== confirmPassword) {
       showAlert("Error", "Passwords do not match.");
+      return;
+    }
+    const problem = validateEmail(email) ?? validatePassword(password);
+    if (problem) {
+      showAlert("Check your details", problem);
       return;
     }
     try {
